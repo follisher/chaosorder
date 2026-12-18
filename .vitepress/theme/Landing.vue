@@ -2,6 +2,7 @@
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { Content, useData, withBase } from 'vitepress'
 import { downloads } from './downloads'
+import { assetUrl } from './assets'
 import FeatureModule from './FeatureModule.vue'
 import { modules } from './modules'
 const { page } = useData()
@@ -48,7 +49,7 @@ onUnmounted(() => observer?.disconnect())
 <template>
   <a class="skip button-md" href="#main">跳至正文</a>
   <header class="nav">
-    <a :href="withBase('/')" class="brand title-3" aria-label="混沌与秩序首页"><img :src="withBase('/app-icon.png')" alt="" width="32" height="32"> <span>混沌与秩序</span></a>
+    <a :href="withBase('/')" class="brand title-3" aria-label="混沌与秩序首页"><img :src="assetUrl('/app-icon.png')" alt="" width="32" height="32"> <span>混沌与秩序</span></a>
     <nav aria-label="主导航" :class="{ open: menu }">
       <a class="title-4" :href="withBase('/') + '#explore'" @click="menu = false">探索功能</a><a class="title-4" :href="withBase('/') + '#journey'" @click="menu = false">开始研习</a><a class="title-4" :href="withBase('/') + '#faq'" @click="menu = false">常见问题</a>
     </nav>
@@ -67,7 +68,7 @@ onUnmounted(() => observer?.disconnect())
       <div class="hero-copy">
         <p class="eyebrow caption-3"><span class="status-dot"></span> CHAOSORDER · 混沌与秩序</p>
         <h1 class="heading-1">于混沌中，<br>见万象之序。</h1>
-        <p class="hero-description body-3">让古老的智慧，拥有当代的表达。<br>集术数排盘、星象探索与古籍阅读于一身，<br class="desktop-break">在方寸之间，展开你的研习天地。</p>
+        <p class="hero-description body-3">混沌与秩序，一款免费的离线排盘 App。<br>集术数排盘、星象探索与古籍阅读于一身，<br class="desktop-break">在方寸之间，展开你的研习天地。</p>
         <p class="product-promise caption-1">无广告 · 不需要联网 · 不需要登录 · 免费排盘</p>
         <a class="button primary button-md" href="#download">获取混沌与秩序 <span>↗</span></a>
         <p class="availability caption-2">Android & iOS <span> / </span> 下载入口见下方</p>
@@ -105,15 +106,15 @@ onUnmounted(() => observer?.disconnect())
         <h2 id="sponsor-title" class="heading-2">一点心意，<br>让探索继续。</h2>
         <p class="body-3 muted">如果混沌与秩序为你的研习带来帮助，欢迎自愿赞助，支持 App 的持续开发与维护。</p>
         <p class="body-6 muted">金额随心，感谢每一份支持。</p>
-        <a class="sponsor-save button button-md" :href="withBase('/sponsor-wechat.jpeg')" download="混沌与秩序赞助收款码.jpeg">保存收款码 <span aria-hidden="true">↓</span></a>
+        <a class="sponsor-save button button-md" :href="assetUrl('/sponsor-wechat.jpeg') + '?download=1'" download="混沌与秩序赞助收款码.jpeg">保存收款码 <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="sponsor-code">
-        <img :src="withBase('/sponsor-wechat.jpeg')" width="455" height="455" alt="混沌与秩序赞助微信收款二维码，收款人：刘博（*博）" loading="lazy">
+        <img :src="assetUrl('/sponsor-wechat.jpeg')" width="455" height="455" alt="混沌与秩序赞助微信收款二维码，收款人：刘博（*博）" loading="lazy">
         <figcaption><p class="title-3">微信扫码赞助</p><p class="caption-2 muted">请在付款前核对收款人信息。<br>手机端可保存图片后，在微信扫一扫中从相册选择。</p></figcaption>
       </figure>
     </section>
     </template>
   </main>
-  <footer class="section-wrap"><div class="footer-top"><a class="brand title-3" :href="withBase('/')"><img :src="withBase('/app-icon.png')" width="32" height="32" alt="">混沌与秩序</a><p class="caption-2 muted">传统智慧，当代表达。</p><div class="footer-links"><a class="caption-2" :href="withBase('/') + '#sponsor'">赞助支持</a><a class="caption-2" :href="withBase('/privacy.html')" :aria-current="page.frontmatter.layout === 'privacy' ? 'page' : undefined">隐私说明</a><button class="caption-2" @click="legal = '使用说明'">使用说明</button></div></div><div class="footer-bottom caption-2 muted"><span>© {{ new Date().getFullYear() }} ChaosOrder</span><span>仰观天文，俯察地理。</span></div></footer>
+  <footer class="section-wrap"><div class="footer-top"><a class="brand title-3" :href="withBase('/')"><img :src="assetUrl('/app-icon.png')" width="32" height="32" alt="">混沌与秩序</a><p class="caption-2 muted">传统智慧，当代表达。</p><div class="footer-links"><a class="caption-2" :href="withBase('/') + '#sponsor'">赞助支持</a><a class="caption-2" :href="withBase('/privacy.html')" :aria-current="page.frontmatter.layout === 'privacy' ? 'page' : undefined">隐私说明</a><button class="caption-2" @click="legal = '使用说明'">使用说明</button></div></div><div class="footer-bottom caption-2 muted"><span>© {{ new Date().getFullYear() }} ChaosOrder</span><span>仰观天文，俯察地理。</span></div></footer>
   <div v-if="legal" class="modal-backdrop" @click.self="legal = ''" @keydown.esc="legal = ''"><section role="dialog" aria-modal="true" aria-labelledby="legal-title" class="legal-modal"><h2 id="legal-title" class="heading-5">{{ legal }}</h2><p class="body-3 muted">本页介绍混沌与秩序的功能与下载状态。应用内容用于传统文化学习与研究，具体功能及使用条款以正式发布版本为准。</p><button autofocus class="button primary button-md" @click="legal = ''">关闭</button></section></div>
 </template>

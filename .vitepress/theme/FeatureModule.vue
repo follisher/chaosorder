@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import { withBase } from 'vitepress'
+import { assetUrl } from './assets'
 const props = defineProps({ module: { type: Object, required: true }, number: { type: Number, required: true } })
 const mode = ref('night')
 const index = ref(0)
@@ -52,7 +52,7 @@ function preloadNeighbors() {
     image.decoding = 'async'
     image.onerror = () => warmedImages.delete(path)
     warmedImages.set(path, image)
-    image.src = withBase(path)
+    image.src = assetUrl(path)
   }
 }
 watch([src, inView], preloadNeighbors, { flush: 'post' })
@@ -102,9 +102,9 @@ onUnmounted(() => { clearInterval(timer); observer?.disconnect(); media?.removeE
         <div class="iphone-frame" :class="`preview-${mode}`" tabindex="0" :aria-label="`${module.title}，${slide.title}，${mode === 'day' ? '日间' : '夜间'}模式。可使用左右方向键切换截图。`" @touchstart.passive="touchStart" @touchend.passive="touchEnd">
           <div class="iphone-screen">
             <Transition name="screen-fade">
-              <img v-if="src && !loadFailed" :key="src" class="app-screenshot" :src="withBase(src)" :alt="`${module.title}：${slide.title}，${mode === 'day' ? '日间' : '夜间'}模式截图`" loading="lazy" decoding="async" @error="loadFailed = true">
+              <img v-if="src && !loadFailed" :key="src" class="app-screenshot" :src="assetUrl(src)" :alt="`${module.title}：${slide.title}，${mode === 'day' ? '日间' : '夜间'}模式截图`" loading="lazy" decoding="async" @error="loadFailed = true">
               <div v-else :key="`${mode}-${index}-empty`" class="screenshot-empty">
-                <img :src="withBase('/app-icon.png')" width="48" height="48" alt="">
+                <img :src="assetUrl('/app-icon.png')" width="48" height="48" alt="">
                 <p class="title-3">{{ module.title }}</p><span class="empty-divider"></span>
                 <p class="heading-6">{{ loadFailed ? '截图暂时无法加载' : '功能截图待补充' }}</p>
                 <p class="body-6">{{ slide.title }}<br>{{ mode === 'day' ? '日间' : '夜间' }}模式</p>

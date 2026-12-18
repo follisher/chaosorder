@@ -46,3 +46,11 @@ pnpm preview
 编辑 `.vitepress/theme/modules.ts` 可调整模块介绍及 `slides`。每张幻灯的 `day`、`night` 分别填写真实日间、夜间截图路径，例如 `/screenshots/bazi-overview-day.webp`，对应图片放入 `public/screenshots/`。幻灯数量随数组长度变化；无需修改组件。空路径显示待补充状态，图片加载失败时支持重试。
 
 展示支持上一张、下一张、分页圆点、方向键、触屏左右滑动及手动播放／暂停。自动播放仅在模块可见时运行，悬停、键盘聚焦和后台标签页会暂停；减少动态效果偏好下禁用自动播放。
+
+## 图片服务器
+
+官网图片从 `https://chaosorder.site/images/v-835834483ed0/` 加载，地址由 `.vitepress/theme/assets.ts` 统一管理，包含 36 张截图、App 图标和赞助收款码。当前服务器为 `root@47.93.97.48`，静态目录为 `/var/www/chaosorder-assets/images/v-835834483ed0/`，域名配置为 `/etc/nginx/sites-available/chaosorder-assets`。
+
+后续换图使用新的版本目录，并更新 `assetBaseUrl`，避免长期缓存导致用户看到旧图。本地图片保留为源文件。二维码保存链接通过 `?download=1` 返回附件下载。
+
+SEO 使用 `.vitepress/seo.mts` 维护应用信息，构建生成 sitemap.xml；robots.txt 指向正式域名的站点地图。
